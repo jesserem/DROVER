@@ -42,9 +42,18 @@ without OpenMP). The text encoder `google/gemma-4-E2B-it` is downloaded from Hug
 
 ## Data and checkpoints
 
-Datasets: `<HF_DATASET_REPO>` (link follows). Checkpoints: `<HF_MODEL_REPO>` (link follows).
+Datasets: <https://huggingface.co/datasets/jesserem/DROVER>. Checkpoints: <https://huggingface.co/jesserem/DROVER>.
 
-Unpack the datasets into `data/` (or point `DATA_DIR` to them):
+```bash
+hf download jesserem/DROVER --repo-type dataset --local-dir data   # all sets, 35 GB gzipped
+# one set only, e.g.: --include "pcond_tsp/tsp50/*"
+(cd data && md5sum -c --ignore-missing MD5SUMS.txt)
+find data -name "*.txt.gz" -exec gunzip {} +
+hf download jesserem/DROVER --local-dir checkpoints                # 3.5 GB
+```
+
+(`hf` comes with `huggingface_hub`, which is in `env/requirements.txt`.) The scripts expect this layout in `data/`
+(or point `DATA_DIR` to it):
 
 ```
 data/pcond_tsp/{tsp50,tsp100,tsp500,tsp1000}/{train,val,test}.txt
@@ -63,16 +72,16 @@ Put the checkpoints in `checkpoints/` (or point `CKPT_DIR` to them). Each model 
 architecture (checked when the code loads the model) and the training settings. The model name is also the name the
 scripts take:
 
-| Model | Problem | Training data | Started from (paper run) |
-|---|---|---|---|
-| `tsp_50`, `tsp_100` | TSP | `pcond_tsp/tsp50`, `tsp100` | scratch |
-| `tsp_500` | TSP | `pcond_tsp/tsp500` | `tsp_100` run, epoch 33 (raw weights) |
-| `tsp_1000` | TSP | `pcond_tsp/tsp1000` | `tsp_500` (EMA weights) |
-| `cvrp_50` | CVRP | `pcond_cvrp/cvrp50` | scratch |
-| `cvrp_100` | CVRP | `pcond_cvrp/cvrp100` | `cvrp_50` run, epoch 46 (EMA weights) |
-| `cvrp_200`, `cvrp_500` | CVRP | `pcond_cvrp/cvrp200`, `cvrp500` | `cvrp_100`, `cvrp_200` (EMA weights) |
-| `mis_200_300` | MIS | `pcond_mis/rb200_300` | scratch |
-| `mis_800_1200` | MIS | `pcond_mis/rb800_1200` | `mis_200_300` (EMA weights) |
+| Model | Problem | Training data |
+|---|---|---|
+| `tsp_50`, `tsp_100` | TSP | `pcond_tsp/tsp50`, `tsp100` |
+| `tsp_500` | TSP | `pcond_tsp/tsp500` |
+| `tsp_1000` | TSP | `pcond_tsp/tsp1000` |
+| `cvrp_50` | CVRP | `pcond_cvrp/cvrp50` |
+| `cvrp_100` | CVRP | `pcond_cvrp/cvrp100` |
+| `cvrp_200`, `cvrp_500` | CVRP | `pcond_cvrp/cvrp200`, `cvrp500` |
+| `mis_200_300` | MIS | `pcond_mis/rb200_300` |
+| `mis_800_1200` | MIS | `pcond_mis/rb800_1200` |
 
 ## Testing
 
@@ -122,8 +131,9 @@ takes long and needs a lot of disk space (`EMB_DIR`). Checkpoints are written to
 by validation success rate and by validation gap are kept. These Lightning `.ckpt` files hold the raw and the EMA
 weights; `scripts/test.sh` tests them with `CKPT=<file>` (`TEST_WEIGHTS=ema` for the EMA weights).
 
-The larger models start from the run of the next smaller size, as listed above. Give the starting checkpoint with
-`INIT_FROM`: the `.ckpt` of your own run of the smaller model (as in the paper), or the released file with raw weights:
+The larger models start from the run of the next smaller size (`INIT` in `scripts/models.sh`). Give the starting
+checkpoint with `INIT_FROM`: the `.ckpt` of your own run of the smaller model (as in the paper), or the released
+file with raw weights:
 
 ```bash
 INIT_FROM=runs/train_tsp_500/<...>/checkpoints/<...>.ckpt scripts/train.sh tsp_1000
