@@ -1,0 +1,190 @@
+LKH-3.0.13 (version of the LKH binary the program runs). Every keyword line of its documentation (SRC/ReadProblem.c and SRC/ReadParameters.c):
+Problem file:
+  NAME : <string>e
+  TYPE : <string>
+  TSP  Data for a symmetric traveling salesman problem
+  ATSP  Data for an asymmetric traveling salesman problem
+  SOP  Data for a sequence ordering problem
+  HCP  Hamiltonian cycle problem data
+  HPP  Hamiltonian path problem data (not available in TSPLIB)
+  TSPTW  Data for a TSP instance with time windows
+  CCVRP  Data for a cumulative capacitated vehicle routing problem
+  CVRP  Data for a symmetric capacitated vehicle routing problem
+  ACVRP  Data for an asymmetric capacitated vehicle routing problem
+  ADCVRP  Data for an asymmetric distance constrained vehicle
+  CVRPTW  Data for a capacitated vehicle routing problem with
+  VRPMPD  Data for a mixed pickup and delivery problem with backhauls
+  KTSP  Data for a k-traveling salesman problem
+  MLP  Data for a minimum latency problem
+  MSCTSP  Data for a maximum scatter colored traveling salesman problem
+  OVRP  Data for an open vehicle routing problem
+  PCTSP  Data for a precence-constrained colored traveling salesman
+  PDTSP  Data for a pickup and delivery traveling salesman problem
+  PDTSPF  Data for a pickup and delivery traveling salesman problem
+  PDTSPL  Data for a pickup and delivery traveling salesman problem
+  PDPTW  Data for a pickup and delivery problem with time windows
+  RCTVRP  Data for a risk-constrained cash-in-transit vehicle
+  RCTVRPTW  Data for a risk-constrained cash-in-transit vehicle
+  TRP  Data for a traveling repairman problem
+  TSPDL  Dara for a traveling salesman problem with draft limits
+  TSPPD  Data for a pickup and delivery travling salesman problem
+  TSTSP  Data for a Steiner traveling salesman problem
+  VRPB  Data for a vehicle routing problem with backhauls
+  VRPBTW  Data for a vehicle routing problem with backhauls and
+  CTSP-D  Data for a clustered traveling salesman problem with
+  CTSP  Data for a colored traveling salesman problem
+  GCTSP  Data for a general colored traveling salesman problem
+  CCCTSP  Data for a cummulative capacitated colored traveling
+  CBTSP  Data for a balanced colored traveling salesman problem
+  PTSP  Data for a probabilistic traveling salesman problem
+  COMMENT : <string>
+  DIMENSION : < integer>
+  CAPACITY : <integer>
+  DISTANCE : <real>
+  EDGE_WEIGHT_TYPE : <string>
+  ATT  Special distance function for problem att48 and att532
+  CEIL_2D  Weights are Euclidean distances in 2-D rounded up
+  CEIL_3D  Weights are Euclidean distances in 3-D rounded up
+  EUC_2D  Weights are Euclidean distances in 2-D
+  EUC_3D  Weights are Euclidean distances in 3-D
+  EXACT_2D  Weights are EUC_2D distances (SCALE = 1000 as default)
+  EXACT_3D  Weights are EUC_3D distances (SCALE = 1000 as default)
+  EXPLICIT  Weights are listed explicitly in the corresponding section
+  FLOOR_2D  Weights are Euclidean distances in 2-D rounded down
+  FLOOR_3D  Weights are Euclidean distances in 3-D rounded down
+  GEO  Weights are geographical distances in kilometers (TSPLIB)
+  GEOM  Weights are geographical distances in meters (used for the
+  GEO_MEEUS  Weights are geographical distances in kilometers, computed
+  GEOM_MEEUS  Weights are geographical distances, computed according to
+  MAN_2D  Weights are Manhattan distances in 2-D
+  MAN_3D  Weights are Manhattan distances in 3-D
+  MAX_2D  Weights are maximum distances in 2-D
+  MAX_3D  Weights are maximum distances in 3-D
+  TOR_2D  Weights are toroidal distances in 2-D
+  TOR_3D  Weights are toroidal distances in 3-D
+  XRAY1  Distance function for crystallography problems (Version 1)
+  XRAY2  Distance function for crystallography problems (Version 2)
+  SPECIAL  There is a special distance function implemented in
+  EDGE_WEIGHT_FORMAT : <string>
+  FUNCTION  Weights are given by a function (see above)
+  FULL_MATRIX  Weights are given by a full matrix
+  UPPER_ROW  Upper triangular matrix
+  LOWER_ROW  Lower triangular matrix
+  UPPER_DIAG_ROW  Upper triangular matrix
+  LOWER_DIAG_ROW  Lower triangular matrix
+  UPPER_COL  Upper triangular matrix
+  LOWER_COL  Lower triangular matrix
+  UPPER_DIAG_COL  Upper triangular matrix
+  LOWER_DIAG_COL  Lower triangular matrix
+  EDGE_DATA_FORMAT : <string>
+  EDGE_LIST  The graph is given by an edge list
+  ADJ_LIST  The graph is given by an adjacency list
+  NODE_COORD_TYPE : <string>
+  TWOD_COORDS  Nodes are specified by coordinates in 2-D
+  THREED_COORDS  Nodes are specified by coordinates in 3-D
+  NO_COORDS  The nodes do not have associated coordinates
+  DISPLAY_DATA_TYPE : <string>
+  COORD_DISPLAY  Display is generated from the node coordinates
+  TWOD_DISPLAY  Explicit coordinates in 2-D are given
+  NO_DISPLAY  No graphical display is possible
+  DEMAND_DIMENSION : <integer>
+  GRID_SIZE : <real>
+  GROUPS : <integer>
+  GVRP_SETS : <integer>
+  RELAXATION_LEVEL : <integer>
+  RISK_THRESHOLD : <integer>
+  SALESMEN : <integer>
+  VEHICLES : <integer>
+  SCALE : <integer>
+  SERVICE_TIME : <real>
+  EOF
+  NODE_COORD_SECTION :
+  EDGE_DATA_SECTION :
+  FIXED_EDGES_SECTION :
+  DISPLAY_DATA_SECTION :
+  EDGE_WEIGHT_SECTION :
+  TOUR_SECTION :
+  BACKHAUL_SECTION :
+  CTSP_SET_SECTION :
+  DEMAND_SECTION :
+  DEPOT_SECTION :
+  DRAFT_LIMIT_SECTION :
+  GCTSP_SECTION :
+  GCTSP_SET_SECTION :
+  GVRP_SET_SECTION :
+  PICKUP_AND_DELIVERY_SECTION :
+  REQUIRED_NODES_SECTION :
+  SERVICE_TIME_SECTION :
+  TIME_WINDOW_SECTION :
+
+Parameter file:
+  PROBLEM_FILE = <string>
+  ASCENT_CANDIDATES = <integer>
+  BACKBONE_TRIALS = <integer>
+  BACKTRACKING = { YES | NO }
+  BWTSP = <integer> <integer> [ <integer> ]
+  CANDIDATE_FILE = <string>
+  CANDIDATE_SET_TYPE = { ALPHA | DELAUNAY [ PURE ] | NEAREST-NEIGHBOR |
+  DEPOT = <integer>
+  DISTANCE : <real>
+  EDGE_FILE = <string>
+  EOF
+  EXCESS = <real>
+  EXTERNAL_SALESMEN = <integer>
+  EXTRA_CANDIDATES = <integer> [ SYMMETRIC ]
+  EXTRA_CANDIDATE_SET_TYPE = { NEAREST-NEIGHBOR | POPMISIC | QUADRANT }
+  GAIN23 = { YES | NO }
+  GAIN_CRITERION = { YES | NO }
+  INITIAL_PERIOD = <integer>
+  INITIAL_STEP_SIZE = <integer>
+  INITIAL_TOUR_ALGORITHM = { BORUVKA | CVRP | GREEDY | MOORE | MTSP |
+  INITIAL_TOUR_FILE = <string>
+  INITIAL_TOUR_FRACTION = <real in [0;1]>
+  INPUT_TOUR_FILE = <string>
+  K = <integer>
+  KICK_TYPE = <integer>
+  KICKS = <integer>
+  MAKESPAN = { YES | NO }
+  MAX_BREADTH = <integer>
+  MAX_CANDIDATES = <integer> [ SYMMETRIC ]
+  MAX_SWAPS = <integer>
+  MAX_TRIALS = <integer>
+  MERGE_TOUR_FILE = <string>
+  MOVE_TYPE = <integer> [ SPECIAL ]
+  MTSP_MIN_SIZE = <integer>
+  MTSP_MAX_SIZE = <integer>
+  MTSP_OBJECTIVE = [ MINMAX | MINMAX_SIZE | MINSUM ]
+  MTSP_SOLUTION_FILE = <string>
+  NONSEQUENTIAL_MOVE_TYPE = <integer>
+  OUTPUT_TOUR_FILE = <string>
+  OPTIMUM = <integer>
+  PATCHING_A = <integer> [ RESTRICTED | EXTENDED ]
+  PATCHING_C = <integer> [ RESTRICTED | EXTENDED ]
+  PI_FILE = <string>
+  POPMUSIC_INITIAL_TOUR = { YES | NO }
+  POPMUSIC_MAX_NEIGHBORS = <int>
+  POPMUSIC_SAMPLE_SIZE = <int>
+  POPMUSIC_SOLUTIONS = <int>
+  POPMUSIC_TRIALS = <int>
+  POPULATION_SIZE = <integer>
+  PRECISION = <integer>
+  PROBABILITY = <integer>
+  RECOMBINATION = { IPT | GPX2 | CLARIST }
+  RESTRICTED_SEARCH = { YES | NO }
+  RUNS = <integer>
+  SALESMEN = <integer>
+  SCALE = <integer>
+  SEED = <integer>
+  SINTEF_SOLUTION_FILE = <string>
+  SPECIAL
+  STOP_AT_OPTIMUM = { YES | NO }
+  SUBGRADIENT = { YES | NO }
+  SUBPROBLEM_SIZE = <integer> [ DELAUNAY | KARP | K-CENTER | K-MEANS | MOORE |
+  SUBPROBLEM_TOUR_FILE = <string>
+  SUBSEQUENT_MOVE_TYPE = <integer> [ SPECIAL ]
+  SUBSEQUENT_PATCHING = { YES | NO }
+  TIME_LIMIT = <real>
+  TOTAL_TIME_LIMIT = <real>
+  TOUR_FILE = <string>
+  TRACE_LEVEL = <integer>
+  VEHICLES = <integer>

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.so
+*.c
+build/
+*.egg-info/
+# Data, embeddings, checkpoints and run outputs in the repository root (scripts/env.sh defaults).
+# Anchored with a leading slash so that code folders such as drover/data/ are not ignored.
+/data/
+/embeddings/
+/checkpoints/
+/runs/
+wandb/
+instance_results/
+*.sif

@@ -1,0 +1,206 @@
+diff --git a/code_generation.py b/code_generation.py
+index 299183755..c6b0d6361 100644
+--- a/code_generation.py
++++ b/code_generation.py
+@@ -5,2 +5,2 @@
+-from openai import OpenAI
+-client = OpenAI(api_key="")
++from pcond.llm_backend import client  # PCond: local LLM server (pcond/llm_backend.py) instead of the OpenAI API
++from pcond import afl_ext
+@@ -55,0 +56 @@
++        + afl_ext.PREFERENCE_READ +
+@@ -105,0 +107 @@
++        + afl_ext.PREFERENCE_SEARCH +
+@@ -160,0 +163 @@
++        + afl_ext.PREFERENCE_SEARCH +
+@@ -248 +251,2 @@
+-        "  • Print: `the process is successful, the best cost is {best_cost}`.\n\n"
++        "  • Print: `the process is successful, the best cost is {best_cost}`.\n"
++        + afl_ext.SOLUTION_PRINT + "\n" +
+@@ -310,0 +315,4 @@
++    # PCond: longest fenced block, ```/```py fences, unterminated fence; None is handled by the callers
++    return afl_ext.extract_code(reply)
++
++def _extract_code_afl(reply: str) -> str:
+@@ -330,3 +338 @@
+-    out_dir = os.path.join(os.getcwd(), "code")
+-    os.makedirs(out_dir, exist_ok=True)
+-    out_file = os.path.join(out_dir, f"{specific_name}.py")
++    out_file = afl_ext.code_path(specific_name)  # PCond: file name safe for any LLM-chosen name
+@@ -341,0 +348,3 @@
++            if cost_task >= afl_ext.MAX_FUNC_ROUNDS:  # PCond: cap; continue with the last code
++                afl_ext.cap_hit("func_" + func_name)
++                break
+@@ -349,0 +359,2 @@
++            if code is None:  # PCond: no code in the reply; ask again (counts as a round)
++                continue
+@@ -364,0 +376,3 @@
++        if cost_task >= afl_ext.MAX_OVERALL_ROUNDS:  # PCond: cap; continue with the last code
++            afl_ext.cap_hit("overall")
++            break
+@@ -368,0 +383,4 @@
++        if code is None:  # PCond: no code in the reply; ask again (counts as a round)
++            continue
++        # PCond fix: AFL never updated prev_code here, so it re-judged and re-revised the old code each round
++        prev_code = code
+@@ -376,0 +395 @@
++    return out_file
+diff --git a/code_judgement.py b/code_judgement.py
+index 084a1159b..5330a7e4a 100644
+--- a/code_judgement.py
++++ b/code_judgement.py
+@@ -1,3 +1,2 @@
+-from openai import OpenAI
+-
+-client = OpenAI(api_key="")
++from pcond.llm_backend import client  # PCond: local LLM server (pcond/llm_backend.py) instead of the OpenAI API
++from pcond import afl_ext
+@@ -23,0 +23 @@
++            + afl_ext.PREFERENCE_READ +
+@@ -73,0 +74 @@
++            + afl_ext.PREFERENCE_SEARCH +
+@@ -129,0 +131 @@
++            + afl_ext.PREFERENCE_SEARCH +
+@@ -196,0 +199 @@
++            + afl_ext.SOLUTION_PRINT_JUDGE +
+@@ -255,5 +258,2 @@
+-    right1, jud1 = False, "❌ Missing jud1"
+-    if len(lines) >= 1 and "right1" in lines[0].lower():
+-        right1 = "true" in lines[0].lower()
+-    if len(lines) >= 2 and "jud1" in lines[1].lower():
+-        jud1 = lines[1].split(":", 1)[1].strip() if ":" in lines[1] else lines[1]
++    # PCond: keys on any line, markdown ignored (AFL read them from fixed line positions)
++    right1, jud1 = afl_ext.parse_verdict(reply, ("right1", "jud1"))
+@@ -317,5 +317,2 @@
+-    right1, jud1 = False, "❌ Missing jud1"
+-    if len(lines) >= 1 and "right1" in lines[0].lower():
+-        right1 = "true" in lines[0].lower()
+-    if len(lines) >= 2 and "jud1" in lines[1].lower():
+-        jud1 = lines[1].split(":", 1)[1].strip() if ":" in lines[1] else lines[1]
++    # PCond: keys on any line, markdown ignored (AFL read them from fixed line positions)
++    right1, jud1 = afl_ext.parse_verdict(reply, ("right1", "jud1"))
+diff --git a/complete_code_revise.py b/complete_code_revise.py
+index c92a59bfe..ba9fb6d30 100644
+--- a/complete_code_revise.py
++++ b/complete_code_revise.py
+@@ -1 +0,0 @@
+-from openai import OpenAI
+@@ -6 +5,2 @@
+-client = OpenAI(api_key="")
++from pcond.llm_backend import client  # PCond: local LLM server (pcond/llm_backend.py) instead of the OpenAI API
++from pcond import afl_ext
+@@ -26,0 +27 @@
++            + afl_ext.PREFERENCE_READ +
+@@ -76,0 +78 @@
++            + afl_ext.PREFERENCE_SEARCH +
+@@ -132,0 +135 @@
++            + afl_ext.PREFERENCE_SEARCH +
+@@ -199,0 +203 @@
++            + afl_ext.SOLUTION_PRINT_JUDGE +
+@@ -291,0 +296,4 @@
++    # PCond: longest fenced block, ```/```py fences, unterminated fence; None is handled by the callers
++    return afl_ext.extract_code(reply)
++
++def _extract_code_afl(reply: str) -> str:
+@@ -303 +311 @@
+-    lines = [line.strip() for line in reply.splitlines() if line.strip()]
++    lines = [line.strip() for line in reply.replace("**", "").splitlines() if line.strip()]
+@@ -307 +315,3 @@
+-    raise ValueError("❌ Could not find 'jud1:' in GPT reply:\n" + reply)
++    # PCond: AFL raised here; use the whole analysis instead (markdown and line breaks removed)
++    afl_ext.STATS["parse_fail_analysis"] += 1
++    return "jud1: " + " ".join(lines)
+@@ -325 +335,4 @@
+-    code = extract_code(raw_code)
++    new_code = extract_code(raw_code)
++    if new_code is None:  # PCond: no code in the reply; this repair round is spent
++        return 1
++    code = new_code
+@@ -327,3 +340 @@
+-    out_dir = os.path.join(os.getcwd(), "code")
+-    os.makedirs(out_dir, exist_ok=True)
+-    out_file = os.path.join(out_dir, f"{specific_name}.py")
++    out_file = afl_ext.code_path(specific_name)  # PCond: file name safe for any LLM-chosen name
+@@ -338,0 +350,3 @@
++        if cost_task >= afl_ext.MAX_OVERALL_ROUNDS:  # PCond: cap; run the last code
++            afl_ext.cap_hit("overall_after_repair")
++            break
+@@ -342 +356,4 @@
+-        code = extract_code(raw_code)
++        new_code = extract_code(raw_code)
++        if new_code is None:  # PCond: no code in the reply; ask again (counts as a round)
++            continue
++        code = new_code
+diff --git a/describe.py b/describe.py
+index f2d05b757..cbdf04b7b 100644
+--- a/describe.py
++++ b/describe.py
+@@ -4 +3,0 @@
+-from openai import OpenAI
+@@ -7 +6,2 @@
+-client = OpenAI(api_key="")
++from pcond.llm_backend import client  # PCond: local LLM server (pcond/llm_backend.py) instead of the OpenAI API
++from pcond import afl_ext
+@@ -31 +31 @@
+-            "- Only include 'E' (Electricity) if the instance explicitly specifies 'FUEL_CAPACITY' which is related to Electricity.\n"
++            "- Only include 'E' (Electricity) if the instance explicitly specifies 'FUEL_CAPACITY' which is related to Electricity.\n" + afl_ext.PREFERENCE_DESCRIBE +
+@@ -75 +75 @@
+-            "- Only include 'E' (Electricity) if the instance explicitly specifies 'FUEL_CAPACITY' which is related to Electricity.\n"
++            "- Only include 'E' (Electricity) if the instance explicitly specifies 'FUEL_CAPACITY' which is related to Electricity.\n" + afl_ext.PREFERENCE_DESCRIBE +
+@@ -123 +123 @@
+-            "If the input includes time_windows or service_times, both must be present; if it includes capacity or demands, both must be present; and if it includes any of 'fuel_capacity, fuel_consumption_rate, refuel_rate, stations', then all of them must be present.\n"
++            "If the input includes time_windows or service_times, both must be present; if it includes capacity or demands, both must be present; and if it includes any of 'fuel_capacity, fuel_consumption_rate, refuel_rate, stations', then all of them must be present.\n" + afl_ext.PREFERENCE_INPUT +
+@@ -149 +149 @@
+-            "If the input includes time_windows or service_times, both must be present; if it includes capacity or demands, both must be present; and if it includes any of 'fuel_capacity, fuel_consumption_rate, refuel_rate, stations', then all of them must be present.\n"
++            "If the input includes time_windows or service_times, both must be present; if it includes capacity or demands, both must be present; and if it includes any of 'fuel_capacity, fuel_consumption_rate, refuel_rate, stations', then all of them must be present.\n" + afl_ext.PREFERENCE_INPUT +
+@@ -176,0 +177,4 @@
++    # PCond: balanced [...] groups (preference sentences contain [...] lists) and markdown-tolerant
++    return afl_ext.parse_part1(text)
++
++def _extract_part1_afl(text: str):
+@@ -192,0 +197,4 @@
++    # PCond: balanced [...] groups, as in extract_part1
++    return afl_ext.parse_part2(text)
++
++def _extract_part2_afl(text: str):
+@@ -217,0 +226,3 @@
++        if i >= afl_ext.MAX_DESCRIBE_ROUNDS:  # PCond: cap; continue with the last description
++            afl_ext.cap_hit("describe")
++            break
+diff --git a/describe_judgement.py b/describe_judgement.py
+index 7dfa1beac..44eb55711 100644
+--- a/describe_judgement.py
++++ b/describe_judgement.py
+@@ -1,3 +1,2 @@
+-from openai import OpenAI
+-
+-client = OpenAI(api_key="")
++from pcond.llm_backend import client  # PCond: local LLM server (pcond/llm_backend.py) instead of the OpenAI API
++from pcond import afl_ext
+@@ -42,0 +42 @@
++        + afl_ext.PREFERENCE_JUDGE +
+@@ -66,11 +66,2 @@
+-    right1, jud1, right2, jud2 = False, "❌ Missing jud1", False, "❌ Missing jud2"
+-
+-    if len(lines) >= 1 and "right1" in lines[0].lower():
+-        right1 = "true" in lines[0].lower()
+-    if len(lines) >= 2 and "jud1" in lines[1].lower():
+-        jud1 = lines[1].split(":", 1)[1].strip() if ":" in lines[1] else lines[1]
+-
+-    if len(lines) >= 3 and "right2" in lines[2].lower():
+-        right2 = "true" in lines[2].lower()
+-    if len(lines) >= 4 and "jud2" in lines[3].lower():
+-        jud2 = lines[3].split(":", 1)[1].strip() if ":" in lines[3] else lines[3]
++    # PCond: keys on any line, markdown ignored (AFL read them from fixed line positions)
++    right1, jud1, right2, jud2 = afl_ext.parse_verdict(reply, ("right1", "jud1", "right2", "jud2"))
+@@ -101,0 +93 @@
++        + afl_ext.PREFERENCE_JUDGE +
+@@ -121,6 +113,2 @@
+-    right1, jud1 = False, "❌ Missing jud1"
+-
+-    if len(lines) >= 1 and "right1" in lines[0].lower():
+-        right1 = "true" in lines[0].lower()
+-    if len(lines) >= 2 and "jud1" in lines[1].lower():
+-        jud1 = lines[1].split(":", 1)[1].strip() if ":" in lines[1] else lines[1]
++    # PCond: keys on any line, markdown ignored (AFL read them from fixed line positions)
++    right1, jud1 = afl_ext.parse_verdict(reply, ("right1", "jud1"))

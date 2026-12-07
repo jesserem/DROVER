@@ -1,0 +1,28 @@
+Bootstrap: docker
+From: nvcr.io/nvidia/pytorch:26.02-py3
+
+%help
+    DROVER environment: the base image and package versions that trained and tested the paper models.
+    Build:  apptainer build drover.sif env/drover.def      (from the repository root)
+    Run:    PYTHON="apptainer exec --nv drover.sif python" scripts/test.sh tsp50
+    The repository is not copied into the image; bind-mount it (the default for $HOME and the current directory).
+
+%files
+    env/requirements.txt /opt/drover/requirements.txt
+    env/copy_opt_libs.sh /opt/drover/copy_opt_libs.sh
+
+%post
+    set -eu
+    export PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    # Keep the base image's torch: install the extra packages under its pip constraints.
+    python -m pip install -c /etc/pip/constraint.txt -r /opt/drover/requirements.txt
+    # Some HPC systems mount the host's /opt over the container's, which hides the MPI libraries
+    # torch links against; keep copies in the default library directory.
+    sh /opt/drover/copy_opt_libs.sh /usr/lib/x86_64-linux-gnu
+    ldconfig 2>/dev/null || true
+    python -c "import torch, pytorch_lightning, transformers, dion; print('torch', torch.__version__)"
+
+%environment
+    export PYTHONNOUSERSITE=1
+    export TOKENIZERS_PARALLELISM=false
+    export PYTORCH_MULTIPROCESSING_SHARING_STRATEGY=file_system

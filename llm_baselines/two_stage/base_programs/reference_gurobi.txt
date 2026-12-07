@@ -1,0 +1,103 @@
+gurobipy 13.0.2. Every public name:
+gurobipy.Model (128):
+  addConstr, addConstrs, addGenConstrAbs, addGenConstrAnd, addGenConstrCos, addGenConstrExp, addGenConstrExpA,
+  addGenConstrIndicator, addGenConstrLog, addGenConstrLogA, addGenConstrLogistic, addGenConstrMax, addGenConstrMin,
+  addGenConstrNL, addGenConstrNLAdv, addGenConstrNorm, addGenConstrOr, addGenConstrPWL, addGenConstrPoly,
+  addGenConstrPow, addGenConstrSin, addGenConstrTan, addLConstr, addMConstr, addMQConstr, addMVar, addQConstr,
+  addRange, addSOS, addVar, addVars, basisHead, cbCut, cbGet, cbGetNodeRel, cbGetSolution, cbLazy, cbProceed,
+  cbSetParam, cbSetSolution, cbStopOneMultiObj, cbUseSolution, chgCoeff, close, computeIIS, convertToFixed, copy,
+  discardConcurrentEnvs, discardMultiobjEnvs, display, dispose, dualize, feasRelax, feasRelaxS, feasibility, fixed,
+  getA, getAttr, getCoeff, getCol, getConcurrentEnv, getConstrByName, getConstrs, getGenConstrAbs, getGenConstrAnd,
+  getGenConstrCos, getGenConstrExp, getGenConstrExpA, getGenConstrIndicator, getGenConstrLog, getGenConstrLogA,
+  getGenConstrLogistic, getGenConstrMax, getGenConstrMin, getGenConstrNL, getGenConstrNLAdv, getGenConstrNorm,
+  getGenConstrOr, getGenConstrPWL, getGenConstrPoly, getGenConstrPow, getGenConstrSin, getGenConstrTan,
+  getGenConstrs, getJSONSolution, getMultiobjEnv, getObjective, getPWLObj, getParamInfo, getQ, getQCMatrices,
+  getQCRow, getQConstrs, getRow, getSOS, getSOSs, getTuneResult, getVarByName, getVars, linearize, message,
+  optimize, optimizeAsync, optimizeBatch, prefetchAttr, presolve, printAttr, printQuality, printStats, read, relax,
+  remove, reset, resetParams, setAttr, setMObjective, setObjective, setObjectiveN, setPWLObj, setParam,
+  singleScenarioModel, singularVectors, sync, terminate, tune, update, write, writeTuneResult
+
+gurobipy.Var (6):
+  getAttr, index, nl, prefetchAttr, sameAs, setAttr
+
+gurobipy.LinExpr (12):
+  add, addConstant, addTerms, clear, copy, getCoeff, getConstant, getValue, getVar, linTerms, remove, size
+
+gurobipy.tupledict (20):
+  clean, clear, copy, fromkeys, get, items, iteritems, iterkeys, itervalues, keys, pop, popitem, prod, select,
+  setdefault, setord, subset, sum, update, values
+
+gurobipy functions (22):
+  abs_, all_, and_, any_, concatenate, disposeDefaultEnv, getParamInfo, hstack, loadModel, max_, min_, multidict,
+  norm, or_, paramHelp, quicksum, read, readParams, resetParams, setParam, vstack, writeParams
+
+GRB constants (184):
+  Attr, BARHOMOGENEOUS_AUTO, BARHOMOGENEOUS_OFF, BARHOMOGENEOUS_ON, BARORDER_AMD, BARORDER_AUTOMATIC,
+  BARORDER_NESTEDDISSECTION, BASIC, BATCH_ABORTED, BATCH_COMPLETED, BATCH_CREATED, BATCH_FAILED, BATCH_SUBMITTED,
+  BINARY, CONTINUOUS, CUTOFF, CUTS_AGGRESSIVE, CUTS_AUTO, CUTS_CONSERVATIVE, CUTS_OFF, CUTS_VERYAGGRESSIVE,
+  Callback, DEFAULT_CS_PORT, EQUAL, ERROR_CALLBACK, ERROR_CLOUD, ERROR_CSWORKER, ERROR_DATA_NOT_AVAILABLE,
+  ERROR_DUPLICATES, ERROR_EXCEED_2B_NONZEROS, ERROR_FAILED_TO_CREATE_MODEL, ERROR_FILE_READ, ERROR_FILE_WRITE,
+  ERROR_IIS_NOT_INFEASIBLE, ERROR_INDEX_OUT_OF_RANGE, ERROR_INTERNAL, ERROR_INVALID_ARGUMENT,
+  ERROR_INVALID_PIECEWISE_OBJ, ERROR_JOB_REJECTED, ERROR_MODEL_MODIFICATION, ERROR_NETWORK, ERROR_NODEFILE,
+  ERROR_NOT_FOR_MIP, ERROR_NOT_IN_MODEL, ERROR_NOT_SUPPORTED, ERROR_NO_LICENSE, ERROR_NULL_ARGUMENT, ERROR_NUMERIC,
+  ERROR_OPTIMIZATION_IN_PROGRESS, ERROR_OUT_OF_MEMORY, ERROR_QCP_EQUALITY_CONSTRAINT, ERROR_Q_NOT_PSD,
+  ERROR_SECURITY, ERROR_SIZE_LIMIT_EXCEEDED, ERROR_TUNE_MODEL_TYPES, ERROR_UNKNOWN_ATTRIBUTE,
+  ERROR_UNKNOWN_PARAMETER, ERROR_UPDATEMODE_CHANGE, ERROR_VALUE_OUT_OF_RANGE, Error, FEASRELAX_CARDINALITY,
+  FEASRELAX_LINEAR, FEASRELAX_QUADRATIC, GENCONSTR_ABS, GENCONSTR_AND, GENCONSTR_COS, GENCONSTR_EXP, GENCONSTR_EXPA,
+  GENCONSTR_INDICATOR, GENCONSTR_LOG, GENCONSTR_LOGA, GENCONSTR_LOGISTIC, GENCONSTR_MAX, GENCONSTR_MIN,
+  GENCONSTR_NL, GENCONSTR_NORM, GENCONSTR_OR, GENCONSTR_POLY, GENCONSTR_POW, GENCONSTR_PWL, GENCONSTR_SIN,
+  GENCONSTR_TAN, GREATER_EQUAL, INFEASIBLE, INFINITY, INF_OR_UNBD, INPROGRESS, INTEGER, INTERRUPTED,
+  ITERATION_LIMIT, LESS_EQUAL, LOADED, LOCALLY_INFEASIBLE, LOCALLY_OPTIMAL, MAXIMIZE, MAXINT, MAX_CONCURRENT,
+  MAX_NAMELEN, MAX_STRLEN, MAX_TAGLEN, MEM_LIMIT, METHOD_AUTO, METHOD_BARRIER, METHOD_CONCURRENT,
+  METHOD_DETERMINISTIC_CONCURRENT, METHOD_DETERMINISTIC_CONCURRENT_SIMPLEX, METHOD_DUAL, METHOD_NONE, METHOD_PDHG,
+  METHOD_PRIMAL, MINIMIZE, MIPFOCUS_BALANCED, MIPFOCUS_BESTBOUND, MIPFOCUS_FEASIBILITY, MIPFOCUS_OPTIMALITY,
+  NODE_LIMIT, NONBASIC_LOWER, NONBASIC_UPPER, NUMERIC, OPCODE_CONSTANT, OPCODE_COS, OPCODE_DIVIDE, OPCODE_EXP,
+  OPCODE_LOG, OPCODE_LOG10, OPCODE_LOG2, OPCODE_LOGISTIC, OPCODE_MINUS, OPCODE_MULTIPLY, OPCODE_PLUS, OPCODE_POW,
+  OPCODE_SIGNPOW, OPCODE_SIN, OPCODE_SQRT, OPCODE_SQUARE, OPCODE_TAN, OPCODE_TANH, OPCODE_UMINUS, OPCODE_VARIABLE,
+  OPTIMAL, PARTITION_CLEANUP, PARTITION_EARLY, PARTITION_NODES, PARTITION_ROOTEND, PARTITION_ROOTSTART,
+  PHASE_MIP_IMPROVE, PHASE_MIP_NOREL, PHASE_MIP_SEARCH, PRESOLVE_AGGRESSIVE, PRESOLVE_AUTO, PRESOLVE_CONSERVATIVE,
+  PRESOLVE_OFF, Param, SEMICONT, SEMIINT, SIMPLEXPRICING_AUTO, SIMPLEXPRICING_DEVEX, SIMPLEXPRICING_PARTIAL,
+  SIMPLEXPRICING_STEEPEST_EDGE, SIMPLEXPRICING_STEEPEST_QUICK, SOLUTION_LIMIT, SOS_TYPE1, SOS_TYPE2, SUBOPTIMAL,
+  SUPERBASIC, Status, TIME_LIMIT, UNBOUNDED, UNDEFINED, USER_OBJ_LIMIT, VARBRANCH_AUTO, VARBRANCH_MAX_INFEAS,
+  VARBRANCH_PSEUDO_REDUCED, VARBRANCH_PSEUDO_SHADOW, VARBRANCH_STRONG, VERSION_MAJOR, VERSION_MINOR,
+  VERSION_TECHNICAL, WORK_LIMIT, attr, callback, error, param, status
+
+GRB.Callback (callback codes) (88):
+  BARRIER, BARRIER_COMPL, BARRIER_DUALINF, BARRIER_DUALOBJ, BARRIER_ITRCNT, BARRIER_PRIMINF, BARRIER_PRIMOBJ, IIS,
+  IIS_BOUNDGUESS, IIS_BOUNDMAX, IIS_BOUNDMIN, IIS_CONSTRGUESS, IIS_CONSTRMAX, IIS_CONSTRMIN, MAXMEMUSED, MEMUSED,
+  MESSAGE, MIP, MIPNODE, MIPNODE_BRVAR, MIPNODE_NODCNT, MIPNODE_OBJBND, MIPNODE_OBJBST, MIPNODE_OPENSCENARIOS,
+  MIPNODE_PHASE, MIPNODE_REL, MIPNODE_SOLCNT, MIPNODE_STATUS, MIPSOL, MIPSOL_NODCNT, MIPSOL_OBJ, MIPSOL_OBJBND,
+  MIPSOL_OBJBST, MIPSOL_OPENSCENARIOS, MIPSOL_PHASE, MIPSOL_SOL, MIPSOL_SOLCNT, MIP_CUTCNT, MIP_ITRCNT, MIP_NODCNT,
+  MIP_NODLFT, MIP_OBJBND, MIP_OBJBST, MIP_OPENSCENARIOS, MIP_PHASE, MIP_SOLCNT, MSG_STRING, MULTIOBJ,
+  MULTIOBJ_ITRCNT, MULTIOBJ_MIPGAP, MULTIOBJ_NODCNT, MULTIOBJ_NODLFT, MULTIOBJ_OBJBND, MULTIOBJ_OBJBST,
+  MULTIOBJ_OBJCNT, MULTIOBJ_RUNTIME, MULTIOBJ_SOL, MULTIOBJ_SOLCNT, MULTIOBJ_STATUS, MULTIOBJ_WORK, NLBAR,
+  NLBAR_COMPL, NLBAR_DUALINF, NLBAR_ITRCNT, NLBAR_PRIMINF, NLBAR_PRIMOBJ, PDHG, PDHG_COMPL, PDHG_DUALINF,
+  PDHG_DUALOBJ, PDHG_ITRCNT, PDHG_PRIMINF, PDHG_PRIMOBJ, POLLING, PRESOLVE, PRE_BNDCHG, PRE_COECHG, PRE_COLDEL,
+  PRE_ROWDEL, PRE_SENCHG, RUNTIME, SIMPLEX, SPX_DUALINF, SPX_ISPERT, SPX_ITRCNT, SPX_OBJVAL, SPX_PRIMINF, WORK
+
+GRB.Param (model.Params.<name>) (207):
+  AggFill, Aggregate, BQPCuts, BarConvTol, BarCorrectors, BarHomogeneous, BarIterLimit, BarOrder, BarQCPConvTol,
+  BestBdStop, BestObjStop, BranchDir, CSAPIAccessID, CSAPISecret, CSAppName, CSAuthToken, CSBatchMode, CSClientLog,
+  CSGroup, CSIdleTimeout, CSManager, CSPriority, CSQueueTimeout, CSRouter, CSTLSInsecure, CliqueCuts, CloudAccessID,
+  CloudHost, CloudPool, CloudSecretKey, ComputeServer, ConcurrentJobs, ConcurrentMIP, ConcurrentMethod, CoverCuts,
+  Crossover, CrossoverBasis, CutAggPasses, CutPasses, Cutoff, Cuts, DegenMoves, Disconnected, DisplayInterval,
+  DistributedMIPJobs, DualImpliedCuts, DualReductions, FeasRelaxBigM, FeasibilityTol, FixVarsInIndicators,
+  FlowCoverCuts, FlowPathCuts, FuncMaxVal, FuncNonlinear, FuncPieceError, FuncPieceLength, FuncPieceRatio,
+  FuncPieces, GUBCoverCuts, GomoryPasses, Heuristics, IISMethod, IgnoreNames, ImpliedCuts, ImproveStartGap,
+  ImproveStartNodes, ImproveStartTime, ImproveStartWork, InfProofCuts, InfUnbdInfo, InheritParams, IntFeasTol,
+  IntegralityFocus, IterationLimit, JSONSolDetail, JobID, LPWarmStart, LazyConstraints, LicenseID, LiftProjectCuts,
+  LogFile, LogToConsole, MIPFocus, MIPGap, MIPGapAbs, MIPSepCuts, MIQCPMethod, MIRCuts, MarkowitzTol,
+  MasterKnapsackCuts, MemLimit, Method, MinRelNodes, MixingCuts, ModKCuts, MultiObjMethod, MultiObjPre,
+  NLBarCFeasTol, NLBarDFeasTol, NLBarIterLimit, NLBarPFeasTol, NLPHeur, NetworkAlg, NetworkCuts, NoRelHeurSolutions,
+  NoRelHeurTime, NoRelHeurWork, NodeLimit, NodeMethod, NodefileDir, NodefileStart, NonConvex, NormAdjust,
+  NumericFocus, OBBT, ObjNumber, ObjPassNumber, ObjScale, OptimalityTarget, OptimalityTol, OutputFlag, PDHGAbsTol,
+  PDHGConvTol, PDHGGPU, PDHGIterLimit, PDHGRelTol, PSDCuts, PSDTol, PartitionPlace, PerturbValue, PoolGap,
+  PoolGapAbs, PoolSearchMode, PoolSolutions, PreCrush, PreDepRow, PreDual, PreMIQCPForm, PrePasses, PreQLinearize,
+  PreSOS1BigM, PreSOS1Encoding, PreSOS2BigM, PreSOS2Encoding, PreSparsify, Presolve, ProjImpliedCuts, PumpPasses,
+  QCPDual, Quad, RINS, RLTCuts, Record, RelaxLiftCuts, ResultFile, ScaleFlag, ScenarioNumber, Seed, ServerPassword,
+  ServerTimeout, SiftMethod, Sifting, SimplexPricing, SoftMemLimit, SolFiles, SolutionLimit, SolutionNumber,
+  SolutionTarget, StartNodeLimit, StartNumber, StartTimeLimit, StartWorkLimit, StrongCGCuts, SubMIPCuts,
+  SubMIPNodes, Symmetry, TSPort, ThreadLimit, Threads, TimeLimit, TokenServer, TuneCleanup, TuneCriterion,
+  TuneDynamicJobs, TuneJobs, TuneMetric, TuneOutput, TuneResults, TuneTargetMIPGap, TuneTargetTime, TuneTimeLimit,
+  TuneTrials, UpdateMode, UserName, VarBranch, WLSAccessID, WLSConfig, WLSProxy, WLSSecret, WLSToken,
+  WLSTokenDuration, WLSTokenRefresh, WorkLimit, WorkerPassword, WorkerPool, ZeroHalfCuts, ZeroObjNodes

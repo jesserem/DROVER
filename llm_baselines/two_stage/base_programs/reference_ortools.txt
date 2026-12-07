@@ -1,0 +1,172 @@
+OR-Tools 9.15.6755 (ortools.constraint_solver.pywrapcp). Every public name:
+pywrapcp.RoutingIndexManager (7):
+  GetEndIndex, GetNumberOfIndices, GetNumberOfNodes, GetNumberOfVehicles, GetStartIndex, IndexToNode, NodeToIndex
+
+pywrapcp.RoutingModel (223):
+  ADDED_TYPE_REMOVED_FROM_VEHICLE, ActiveVar, ActiveVehicleVar, AddAtSolutionCallback, AddConstantDimension,
+  AddConstantDimensionWithSlack, AddDimension, AddDimensionWithCumulDependentVehicleTransitAndCapacity,
+  AddDimensionWithVehicleCapacity, AddDimensionWithVehicleTransitAndCapacity, AddDimensionWithVehicleTransits,
+  AddDisjunction, AddEnterSearchCallback, AddHardTypeIncompatibility, AddIntervalToAssignment, AddLocalSearchFilter,
+  AddLocalSearchOperator, AddMatrixDimension, AddPickupAndDelivery, AddPickupAndDeliverySets,
+  AddRequiredTypeAlternativesWhenAddingType, AddRequiredTypeAlternativesWhenRemovingType,
+  AddRestoreDimensionValuesResetCallback, AddSameActivityGroup, AddSameVehicleRequiredTypeAlternatives,
+  AddSearchMonitor, AddSoftSameVehicleConstraint, AddTemporalTypeIncompatibility, AddToAssignment,
+  AddVariableMaximizedByFinalizer, AddVariableMinimizedByFinalizer, AddVariableTargetToFinalizer,
+  AddVectorDimension, AddWeightedVariableMaximizedByFinalizer, AddWeightedVariableMinimizedByFinalizer,
+  AddWeightedVariableTargetToFinalizer, ApplyLocks, ApplyLocksToAllVehicles, ArcIsMoreConstrainedThanArc,
+  AreRoutesInterdependent, AssignmentToRoutes, CancelSearch, CheckIfAssignmentIsFeasible, CheckLimit, CloseModel,
+  CloseModelWithParameters, CompactAndCheckAssignment, CompactAssignment, ComputeLowerBound, CostVar,
+  CostsAreHomogeneousAcrossVehicles, CumulDependentTransitCallback, DebugOutputAssignment, End,
+  FastSolveFromAssignmentWithParameters, GetAllDimensionNames, GetAmortizedLinearCostFactorOfVehicles,
+  GetAmortizedQuadraticCostFactorOfVehicles, GetArcCostForClass, GetArcCostForFirstSolution, GetArcCostForVehicle,
+  GetAutomaticFirstSolutionStrategy, GetCostClassIndexOfVehicle, GetCostClassesCount, GetDeliveryPosition, GetDepot,
+  GetDimensionOrDie, GetDimensionResourceGroupIndex, GetDimensionResourceGroupIndices, GetDimensions,
+  GetDimensionsWithGlobalCumulOptimizers, GetDimensionsWithLocalCumulOptimizers, GetDimensionsWithSoftOrSpanCosts,
+  GetDisjunctionIndices, GetDisjunctionMaxCardinality, GetDisjunctionPenalty, GetDisjunctionPenaltyCostBehavior,
+  GetFirstMatchingPickupDeliverySibling, GetFirstSolutionHint, GetFixedCostOfVehicle,
+  GetHardTypeIncompatibilitiesOfType, GetHomogeneousCost, GetMaximumNumberOfActiveVehicles, GetMutableCPInterrupt,
+  GetMutableCPSatInterrupt, GetMutableDimension, GetMutableGlobalCumulLPOptimizer, GetMutableGlobalCumulMPOptimizer,
+  GetMutableLocalCumulLPOptimizer, GetMutableLocalCumulMPOptimizer, GetNonZeroCostClassesCount,
+  GetNumOfSingletonNodes, GetNumberOfDecisionsInFirstSolution, GetNumberOfDisjunctions,
+  GetNumberOfRejectsInFirstSolution, GetNumberOfSoftSameVehicleConstraints, GetNumberOfVisitTypes,
+  GetOrCreateNodeNeighborsByCostClass, GetPairIndicesOfType, GetPathsMetadata, GetPerfectBinaryDisjunctions,
+  GetPickupAndDeliveryPolicyOfVehicle, GetPickupPosition, GetPrimaryConstrainedDimension,
+  GetRequiredTypeAlternativesWhenAddingType, GetRequiredTypeAlternativesWhenRemovingType, GetResourceGroup,
+  GetRouteCost, GetSameActivityGroupOfIndex, GetSameActivityGroups, GetSameActivityGroupsCount,
+  GetSameActivityIndicesOfGroup, GetSameActivityIndicesOfIndex, GetSameVehicleClassArcs,
+  GetSameVehicleIndicesOfIndex, GetSameVehicleRequiredTypeAlternativesOfType, GetSingleNodesOfType,
+  GetSoftSameVehicleCost, GetSoftSameVehicleIndices, GetSubSolverStatistics, GetTemporalTypeIncompatibilitiesOfType,
+  GetUnaryDimensions, GetVehicleClassIndexOfVehicle, GetVehicleClassesCount, GetVehicleOfClass,
+  GetVehicleTypeContainer, GetVehiclesOfSameClass, GetVisitType, GetVisitTypePolicy, HasDimension,
+  HasGlobalCumulOptimizer, HasHardTypeIncompatibilities, HasLocalCumulOptimizer, HasMandatoryDisjunctions,
+  HasMaxCardinalityConstrainedDisjunctions, HasSameVehicleTypeRequirements, HasTemporalTypeIncompatibilities,
+  HasTemporalTypeRequirements, HasTypeRegulations, HasVehicleWithCostClassIndex,
+  IgnoreDisjunctionsAlreadyForcedToZero, IsDelivery, IsEnd, IsMatchingModel, IsPickup, IsStart,
+  IsVehicleAllowedForIndex, IsVehicleUsed, IsVehicleUsedWhenEmpty, MakeGuidedSlackFinalizer,
+  MakeSelfDependentDimensionFinalizer, MutablePreAssignment, Next, NextVar, PENALIZE_ONCE, PENALIZE_PER_INACTIVE,
+  PICKUP_AND_DELIVERY_FIFO, PICKUP_AND_DELIVERY_LIFO, PICKUP_AND_DELIVERY_NO_ORDER,
+  PackCumulsOfOptimizerDimensionsFromAssignment, PreAssignment, ReadAssignment, ReadAssignmentFromRoutes,
+  RegisterCumulDependentTransitCallback, RegisterTransitCallback, RegisterTransitMatrix,
+  RegisterUnaryTransitCallback, RegisterUnaryTransitVector, RemainingTime, ResourceVar, RestoreAssignment,
+  RoutesToAssignment, SetAllowedVehiclesForIndex, SetAmortizedCostFactorsOfAllVehicles,
+  SetAmortizedCostFactorsOfVehicle, SetArcCostEvaluatorOfAllVehicles, SetArcCostEvaluatorOfVehicle,
+  SetAssignmentFromOtherModelAssignment, SetFirstSolutionEvaluator, SetFirstSolutionHint, SetFixedCostOfAllVehicles,
+  SetFixedCostOfVehicle, SetMaximumNumberOfActiveVehicles, SetPathEnergyCostOfVehicle, SetPathEnergyCostsOfVehicle,
+  SetPickupAndDeliveryPolicyOfAllVehicles, SetPickupAndDeliveryPolicyOfVehicle, SetPrimaryConstrainedDimension,
+  SetVehicleUsedWhenEmpty, SetVisitType, Size, Solve, SolveFromAssignmentWithParameters,
+  SolveFromAssignmentsWithParameters, SolveWithIteratedLocalSearch, SolveWithParameters, Start,
+  TYPE_ADDED_TO_VEHICLE, TYPE_ON_VEHICLE_UP_TO_VISIT, TYPE_SIMULTANEOUSLY_ADDED_AND_REMOVED, TimeBuffer,
+  TransitCallback, UnaryTransitCallbackOrNull, UnperformedPenalty, UnperformedPenaltyOrValue, UpdateTimeLimit,
+  VehicleIndex, VehicleRouteConsideredVar, VehicleVar, WriteAssignment, enable_deep_serialization, kNoDimension,
+  kNoDisjunction, kNoPenalty, kTransitEvaluatorSignNegativeOrZero, kTransitEvaluatorSignPositiveOrZero,
+  kTransitEvaluatorSignUnknown, nodes, objective_lower_bound, search_stats, solver, status, vehicles
+
+pywrapcp.RoutingDimension (49):
+  AddNodePrecedence, CumulVar, FixedTransitVar, GetCumulVarMax, GetCumulVarMin, GetCumulVarSoftLowerBound,
+  GetCumulVarSoftLowerBoundCoefficient, GetCumulVarSoftUpperBound, GetCumulVarSoftUpperBoundCoefficient,
+  GetGlobalOptimizerOffset, GetLocalOptimizerOffsetForVehicle, GetPostTravelEvaluatorOfVehicle,
+  GetPreTravelEvaluatorOfVehicle, GetQuadraticCostSoftSpanUpperBoundForVehicle, GetSlackCostCoefficientForVehicle,
+  GetSoftSpanUpperBoundForVehicle, GetSpanCostCoefficientForVehicle, GetSpanUpperBoundForVehicle, GetTransitValue,
+  GetTransitValueFromClass, HasBreakConstraints, HasCumulVarSoftLowerBound, HasCumulVarSoftUpperBound,
+  HasPickupToDeliveryLimits, HasQuadraticCostSoftSpanUpperBounds, HasSoftSpanUpperBounds, InitializeBreaks,
+  SetBreakDistanceDurationOfVehicle, SetBreakIntervalsOfVehicle, SetCumulVarRange, SetCumulVarSoftLowerBound,
+  SetCumulVarSoftUpperBound, SetGlobalSpanCostCoefficient, SetPickupToDeliveryLimitFunctionForPair,
+  SetQuadraticCostSoftSpanUpperBoundForVehicle, SetSlackCostCoefficientForAllVehicles,
+  SetSlackCostCoefficientForVehicle, SetSoftSpanUpperBoundForVehicle, SetSpanCostCoefficientForAllVehicles,
+  SetSpanCostCoefficientForVehicle, SetSpanUpperBoundForVehicle, ShortestTransitionSlack, SlackVar, TransitVar,
+  base_dimension, global_span_cost_coefficient, index, model, name
+
+pywrapcp.Solver (246):
+  ASSIGN_CENTER_VALUE, ASSIGN_MAX_VALUE, ASSIGN_MIN_VALUE, ASSIGN_RANDOM_VALUE, AbsEquality, Accept,
+  AcceptedNeighbors, Add, AddConstraint, AllDifferent, AllDifferentExcept, AllSolutionCollector, AllowedAssignments,
+  AssignVariableValue, AssignVariableValueOrFail, AssignVariablesValues, Assignment, BestValueSolutionCollector,
+  BetweenCt, BoolVar, Branches, BranchesLimit, CHOOSE_FIRST_UNBOUND, CHOOSE_HIGHEST_MAX, CHOOSE_LOWEST_MIN,
+  CHOOSE_MAX_REGRET_ON_MIN, CHOOSE_MAX_SIZE, CHOOSE_MIN_SIZE, CHOOSE_MIN_SIZE_HIGHEST_MAX,
+  CHOOSE_MIN_SIZE_HIGHEST_MIN, CHOOSE_MIN_SIZE_LOWEST_MAX, CHOOSE_MIN_SIZE_LOWEST_MIN,
+  CHOOSE_MIN_SLACK_RANK_FORWARD, CHOOSE_PATH, CHOOSE_RANDOM, CHOOSE_RANDOM_RANK_FORWARD, CROSS, CheckAssignment,
+  CheckConstraint, Circuit, ClosureDemon, Compose, ConcatenateOperators, ConditionalExpression, ConstantRestart,
+  ConstraintAdder, ConstraintInitialPropagateCallback, Constraints, ConvexPiecewiseExpr, Count, Cover, Cumulative,
+  CustomLimit, DECREMENT, DELAYED_PRIORITY, Decision, DecisionBuilderFromAssignment, DefaultPhase,
+  DefaultSolverParameters, DelayedConstraintInitialPropagateCallback, DelayedPathCumul, Deviation,
+  DisjunctiveConstraint, Distribute, EQ, EXCHANGE, EXTENDEDSWAPACTIVE, Element, ElementEquality, ElementFunction,
+  EndSearch, EvalEvalStrPhase, EvalEvalStrTieBreakPhase, FULLPATHLNS, Fail, FailDecision, FailStamp, Failures,
+  FailuresLimit, FalseConstraint, FinishCurrentSearch, FirstSolutionCollector,
+  FixedDurationEndSyncedOnEndIntervalVar, FixedDurationEndSyncedOnStartIntervalVar, FixedDurationIntervalVar,
+  FixedDurationStartSyncedOnEndIntervalVar, FixedDurationStartSyncedOnStartIntervalVar, FixedInterval, GE,
+  GuidedLocalSearch, INCREMENT, INTERVAL_DEFAULT, INTERVAL_SET_TIMES_BACKWARD, INTERVAL_SET_TIMES_FORWARD,
+  INTERVAL_SIMPLE, INT_VALUE_DEFAULT, INT_VALUE_SIMPLE, INT_VAR_DEFAULT, INT_VAR_SIMPLE, IndexExpression,
+  IndexOfConstraint, IntConst, IntVar, IntervalRelaxedMax, IntervalRelaxedMin, IntervalVar,
+  InversePermutationConstraint, IsBetweenCt, IsBetweenVar, IsDifferentCstCt, IsDifferentCstVar, IsDifferentCt,
+  IsDifferentVar, IsEqualCstCt, IsEqualCstVar, IsEqualCt, IsEqualVar, IsGreaterCstCt, IsGreaterCstVar, IsGreaterCt,
+  IsGreaterOrEqualCstCt, IsGreaterOrEqualCstVar, IsGreaterOrEqualCt, IsGreaterOrEqualVar, IsGreaterVar, IsLessCstCt,
+  IsLessCstVar, IsLessCt, IsLessOrEqualCstCt, IsLessOrEqualCstVar, IsLessOrEqualCt, IsLessOrEqualVar, IsLessVar,
+  IsMemberCt, IsMemberVar, LE, LastSolutionCollector, LexicalLess, LexicalLessOrEqual, Limit, LocalSearchPhase,
+  LocalSearchPhaseParameters, LocalSearchProfile, LubyRestart, MAKEACTIVE, MAKECHAININACTIVE, MAKEINACTIVE, Max,
+  MaxEquality, Maximize, MemberCt, MemoryUsage, Min, MinEquality, Minimize, MirrorInterval, MonotonicElement,
+  MoveTowardTargetOperator, NORMAL_PRIORITY, NeighborhoodLimit, NestedOptimize, NewSearch, NextSolution,
+  NonOverlappingBoxesConstraint, NotMemberCt, NullIntersect, NullIntersectExcept, OROPT, Operator, Optimize,
+  PATHLNS, Pack, Parameters, PathCumul, Phase, PrintModelVisitor, RELOCATE, Rand32, Rand64,
+  RandomConcatenateOperators, RandomLnsOperator, RankFirstInterval, RankLastInterval, ReSeed, RestartCurrentSearch,
+  RestartSearch, RestoreAssignment, SEQUENCE_DEFAULT, SEQUENCE_SIMPLE, SIMPLELNS, SPLIT_LOWER_HALF,
+  SPLIT_UPPER_HALF, SWAPACTIVE, ScalProd, ScalProdEquality, ScalProdGreaterOrEqual, ScalProdLessOrEqual,
+  ScheduleOrExpedite, ScheduleOrPostpone, SearchDepth, SearchLeftDepth, SearchLog, SearchLogWithCallback,
+  SearchTrace, SemiContinuousExpr, ShouldFail, SimulatedAnnealing, Solutions, SolutionsLimit, Solve, SolveAndCommit,
+  SolveDepth, SolveOnce, SortingConstraint, SplitVariableDomain, Stamp, StatisticsModelVisitor, StoreAssignment,
+  SubCircuit, Sum, SumEquality, SumGreaterOrEqual, SumLessOrEqual, SumObjectiveFilter, TWOOPT, TabuSearch,
+  TemporalDisjunction, TimeLimit, TopProgressPercent, TransitionConstraint, TreeNoCycle, TrueConstraint, Try,
+  UNACTIVELNS, VAR_PRIORITY, VarEvalValEvalPhase, VarEvalValEvalTieBreakPhase, VarEvalValStrPhase,
+  VarStrValEvalPhase, VarStrValEvalTieBreakPhase, VariableGreaterOrEqualValue, VariableLessOrEqualValue, WallTime,
+  WeightedMaximize, WeightedMinimize, WeightedOptimize
+
+pywrapcp.IntVar (35):
+  Bound, Contains, DebugString, DomainIterator, DomainIteratorAux, HoleIterator, HoleIteratorAux, IndexOf, IsMember,
+  IsVar, MapTo, Max, Member, Min, Name, NotMember, OldMax, OldMin, RemoveInterval, RemoveValue, RemoveValues,
+  SetMax, SetMin, SetRange, SetValue, SetValues, Size, Square, Value, Var, VarWithName, WhenBound, WhenDomain,
+  WhenRange, solver
+
+pywrapcp.IntExpr (20):
+  Bound, DebugString, IndexOf, IsMember, IsVar, MapTo, Max, Member, Min, Name, NotMember, SetMax, SetMin, SetRange,
+  SetValue, Square, Var, VarWithName, WhenRange, solver
+
+pywrapcp.Constraint (9):
+  DebugString, IndexOf, InitialPropagateWrapper, MapTo, Name, Post, Square, Var, solver
+
+pywrapcp.Assignment (77):
+  Activate, Activated, Add, AddObjective, BackwardSequence, Bound, Clear, Deactivate, DebugString, DurationMax,
+  DurationMin, DurationValue, Empty, EndMax, EndMin, EndValue, ForwardSequence, HasObjective, IntVarContainer,
+  IntervalVarContainer, Load, Max, Min, MutableIntVarContainer, MutableIntervalVarContainer,
+  MutableSequenceVarContainer, Name, NumIntVars, NumIntervalVars, NumSequenceVars, Objective, ObjectiveBound,
+  ObjectiveMax, ObjectiveMin, ObjectiveValue, PerformedMax, PerformedMin, PerformedValue, Restore, Save,
+  SequenceVarContainer, SetBackwardSequence, SetDurationMax, SetDurationMin, SetDurationRange, SetDurationValue,
+  SetEndMax, SetEndMin, SetEndRange, SetEndValue, SetForwardSequence, SetMax, SetMin, SetObjectiveMax,
+  SetObjectiveMin, SetObjectiveRange, SetObjectiveValue, SetPerformedMax, SetPerformedMin, SetPerformedRange,
+  SetPerformedValue, SetRange, SetSequence, SetStartMax, SetStartMin, SetStartRange, SetStartValue, SetUnperformed,
+  SetValue, Size, StartMax, StartMin, StartValue, Store, Unperformed, Value, solver
+
+RoutingSearchParameters fields (50):
+  christofides_use_minimum_matching, continuous_scheduling_solver,
+  disable_scheduling_beware_this_may_degrade_performance, fallback_to_cp_sat_size_threshold,
+  first_solution_optimization_period, first_solution_strategy, global_cheapest_insertion_first_solution_parameters,
+  global_cheapest_insertion_ls_operator_parameters, guided_local_search_lambda_coefficient,
+  guided_local_search_penalize_with_vehicle_classes, guided_local_search_reset_penalties_on_new_best_solution,
+  heuristic_close_nodes_lns_num_nodes, heuristic_expensive_chain_lns_num_arcs_to_consider,
+  improvement_limit_parameters, iterated_local_search_parameters, lns_time_limit,
+  local_cheapest_cost_insertion_parameters, local_cheapest_insertion_parameters, local_search_metaheuristic,
+  local_search_metaheuristics, local_search_operators, log_cost_offset, log_cost_scaling_factor, log_search,
+  log_tag, ls_operator_min_neighbors, ls_operator_neighbors_ratio, max_swap_active_chain_size,
+  mixed_integer_scheduling_solver, multi_armed_bandit_compound_operator_exploration_coefficient,
+  multi_armed_bandit_compound_operator_memory_coefficient, num_max_local_optima_before_metaheuristic_switch,
+  number_of_solutions_to_collect, optimization_step, relocate_expensive_chain_num_arcs_to_consider,
+  report_intermediate_cp_sat_solutions, sat_parameters, savings_parameters, secondary_ls_time_limit_ratio,
+  solution_limit, time_limit, use_cp, use_cp_sat, use_depth_first_search, use_full_propagation,
+  use_generalized_cp_sat, use_guided_local_search_penalties_in_local_search_operators, use_iterated_local_search,
+  use_multi_armed_bandit_concatenate_operators, use_unfiltered_first_solution_strategy
+
+routing_enums_pb2.FirstSolutionStrategy.Value (18):
+  UNSET, AUTOMATIC, PATH_CHEAPEST_ARC, PATH_MOST_CONSTRAINED_ARC, EVALUATOR_STRATEGY, SAVINGS, PARALLEL_SAVINGS,
+  SWEEP, CHRISTOFIDES, ALL_UNPERFORMED, BEST_INSERTION, PARALLEL_CHEAPEST_INSERTION, SEQUENTIAL_CHEAPEST_INSERTION,
+  LOCAL_CHEAPEST_INSERTION, LOCAL_CHEAPEST_COST_INSERTION, GLOBAL_CHEAPEST_ARC, LOCAL_CHEAPEST_ARC,
+  FIRST_UNBOUND_MIN_VALUE
+
+routing_enums_pb2.LocalSearchMetaheuristic.Value (7):
+  UNSET, AUTOMATIC, GREEDY_DESCENT, GUIDED_LOCAL_SEARCH, SIMULATED_ANNEALING, TABU_SEARCH, GENERIC_TABU_SEARCH

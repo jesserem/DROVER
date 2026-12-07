@@ -1,0 +1,13 @@
+# Versions of the image that trained and tested the paper models (on top of the
+# nvcr.io/nvidia/pytorch:26.02-py3 base: python 3.12, torch 2.11.0a0+eb65b36 / CUDA 13.1, numpy 2.1.0, scipy 1.17.0).
+pytorch-lightning==2.6.1
+transformers==5.8.1
+tokenizers==0.22.2
+huggingface_hub==1.15.0
+safetensors==0.7.0
+wandb==0.27.0
+Cython==3.2.4
+tqdm
+psutil
+# Muon optimizer used for training (not needed for testing)
+dion @ git+https://github.com/microsoft/dion.git@4dc5728fb7e605b658ac44e0720ee87fe25b806f
